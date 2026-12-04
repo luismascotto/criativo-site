@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>crIAtivo — creative hub</title>
+  <meta name="description" content="crIAtivo: concierge de IA que entrega o trabalho pronto — tips, ferramentas grátis, um par de reuniões. AI concierge at criativo.work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-2: #10141c;
+      --ink: #f3f4f2;
+      --muted: #9aa3ad;
+      --line: #2a3140;
+      --cyan: #00c2e8;
+      --cyan-dim: #007a94;
+      --orange: #ff5a1a;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    a { color: var(--cyan); text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    a:focus-visible,
+    .wordmark:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      background: var(--cyan);
+      color: #041016;
+      padding: 8px 12px;
+      z-index: 20;
+    }
+    .skip:focus { top: 12px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .wordmark svg { flex-shrink: 0; }
+    .brand {
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .brand .ia { color: var(--cyan); }
+    nav {
+      display: flex;
+      gap: 22px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+
+    .hero {
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 28px 40px;
+    }
+    .hero-art {
+      margin: 0;
+      height: min(52vh, 420px);
+      position: relative;
+      background: #05060a url("assets/banners/banner-purple-neural-wave.jpg") center / cover no-repeat;
+    }
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0 0 16px;
+    }
+    h1 {
+      font-family: Syne, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      margin: 0 0 20px;
+      max-width: 16ch;
+    }
+    .lede {
+      max-width: 38ch;
+      color: #d5dbe3;
+      font-size: 1.15rem;
+      margin: 0 0 28px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .meta-row b { color: var(--orange); font-weight: 500; }
+
+    .studio {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 28px 24px;
+    }
+    .studio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-bottom: 36px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lanes {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0;
+      border: 1px solid var(--line);
+    }
+    .lane {
+      padding: 36px 32px 40px;
+    }
+    .lane + .lane {
+      border-left: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+    .lane h2 {
+      font-family: Syne, sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 8px 0 16px;
+    }
+    .lane p { margin: 0 0 14px; color: #c9d0d8; }
+    .lane p:last-child { margin-bottom: 0; }
+
+    .concierge {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 28px 16px;
+    }
+    .bi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+    }
+    .bi article { padding: 32px; }
+    .bi article + article {
+      border-left: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+    .bi h2 {
+      font-family: Syne, sans-serif;
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 8px 0 16px;
+    }
+    .bi p { margin: 0 0 14px; color: #c9d0d8; }
+    .bi p:last-child { margin-bottom: 0; }
+
+    .desks-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 28px 8px;
+    }
+    .desks {
+      border: 1px solid var(--line);
+    }
+    .desk {
+      display: grid;
+      grid-template-columns: minmax(15rem, 0.55fr) 1fr;
+      gap: 8px 24px;
+      padding: 16px 22px;
+      align-items: baseline;
+    }
+    .desk + .desk { border-top: 1px solid var(--line); }
+    .desk a {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--cyan);
+    }
+    .desk a:hover { color: var(--ink); text-decoration: underline; }
+    .desk .note { color: var(--muted); font-size: 0.92rem; }
+    .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .tag.cyan { color: var(--cyan); }
+    .tag.orange { color: var(--orange); }
+
+    .path {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 56px 28px 80px;
+    }
+    .path h2 {
+      font-family: Syne, sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 28px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 0 28px;
+    }
+    .steps dt {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .steps dd {
+      margin: 0;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      color: #c9d0d8;
+    }
+
+    .seq {
+      display: flex;
+      gap: 7px;
+      margin: 22px 0 0;
+    }
+    .seq span {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--line);
+      background: transparent;
+    }
+    .seq span.on { background: var(--orange); border-color: var(--orange); }
+    @media (prefers-reduced-motion: no-preference) {
+      .seq span.on { animation: pulse 1.6s steps(1, end) infinite; }
+      .seq span:nth-child(2).on { animation-delay: 0.2s; }
+      .seq span:nth-child(3).on { animation-delay: 0.4s; }
+      .seq span:nth-child(5).on { animation-delay: 0.6s; }
+      .seq span:nth-child(6).on { animation-delay: 0.8s; }
+    }
+    @keyframes pulse {
+      50% { background: transparent; }
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 28px 36px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; text-transform: lowercase; }
+    footer a:hover { color: var(--cyan); }
+
+    @media (max-width: 800px) {
+      header { padding: 16px 18px; }
+      nav { gap: 14px; }
+      .hero { min-height: 0; }
+      .hero-art { height: 200px; order: 0; background-position: center; }
+      .hero-inner, .studio, .path, .concierge, .desks-wrap { padding-left: 18px; padding-right: 18px; }
+      .hero-inner { padding-top: 36px; padding-bottom: 28px; }
+      .lanes { grid-template-columns: 1fr; }
+      .lane + .lane { border-left: 0; border-top: 1px solid var(--line); }
+      .lane { padding: 28px 22px; }
+      .bi { grid-template-columns: 1fr; }
+      .bi article + article { border-left: 0; border-top: 1px solid var(--line); }
+      .desk { grid-template-columns: 1fr; padding: 16px 18px; }
+      .steps { grid-template-columns: 72px 1fr; gap: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#studio">Skip to content</a>
+
+  <header>
+    <a class="wordmark" href="#top" id="top">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="#00c2e8" stroke-width="2"/>
+        <g fill="#00c2e8">
+          <rect x="14" y="30" width="2.2" height="8" rx="0.6"/>
+          <rect x="18.2" y="26" width="2.2" height="16" rx="0.6"/>
+          <rect x="22.4" y="22" width="2.2" height="24" rx="0.6"/>
+          <rect x="26.6" y="27" width="2.2" height="14" rx="0.6"/>
+        </g>
+        <g fill="none" stroke="#00c2e8" stroke-width="1.4">
+          <circle cx="40" cy="24" r="1.6" fill="#00c2e8"/>
+          <circle cx="48" cy="28" r="1.6" fill="#00c2e8"/>
+          <circle cx="44" cy="36" r="1.6" fill="#00c2e8"/>
+          <circle cx="37" cy="33" r="1.6" fill="#00c2e8"/>
+          <path d="M40 24 L48 28 L44 36 L37 33 L40 24"/>
+        </g>
+        <text x="32" y="50" text-anchor="middle" fill="#00c2e8" font-family="IBM Plex Mono, monospace" font-size="8">&lt;/&gt;</text>
+      </svg>
+      <span class="brand">cr<span class="ia">IA</span>tivo</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#studio">Studio</a>
+      <a href="#concierge">Concierge</a>
+      <a href="#path">Path</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Intro">
+    <div class="hero-inner">
+      <p class="kicker">Creative hub · AI applied · 174 BPM</p>
+      <h1>Not ChatGPT for curiosities.</h1>
+      <p class="lede">A place to put AI on real work — save hours, ship music, keep the joy. Concierge for people who want tools to actually do something. Drum &amp; Bass from a DJ who still wants the drop.</p>
+      <div class="meta-row">
+        <span><b>IA</b> inside criativo</span>
+        <span>artistic + programmatic</span>
+        <span>earn money · enjoy it</span>
+      </div>
+    </div>
+    <div class="hero-art" role="img" aria-label="crIAtivo banner: neural waveform and synth readout"></div>
+  </section>
+
+  <main id="studio" class="studio">
+    <div class="studio-head">
+      <span>Studio</span>
+      <span>two practices, one desk</span>
+    </div>
+
+    <div class="lanes">
+      <article class="lane">
+        <span class="tag cyan">01 · Concierge</span>
+        <h2>Mentoring that makes AI save time.</h2>
+        <p>Most people open a chat window and wander. The job here is narrower: help you pick the right tool, wire it into a workflow, and get hours back — writing, ops, code, production, whatever is actually on your plate.</p>
+        <p>From tips and free tools to a couple of meetings — then the work comes back ready. <a href="#concierge">How the desk works</a>.</p>
+      </article>
+      <article class="lane">
+        <span class="tag orange">02 · Drum &amp; Bass</span>
+        <h2>From the decks to 174.</h2>
+        <p>DJing is the past path. The next one is making Drum &amp; Bass — breaks, sub, drop — with a pile of AI tools in the chain, not instead of taste.</p>
+        <p>Same brief as the rest of the hub: explore all of it, artistic and programmatic, until the tracks exist.</p>
+        <div class="seq" aria-hidden="true">
+          <span></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <section id="concierge" class="concierge" aria-labelledby="concierge-head">
+    <div class="studio-head" id="concierge-head">
+      <span>Concierge</span>
+      <span>EN · PT-BR</span>
+    </div>
+    <div class="bi">
+      <article lang="en">
+        <span class="tag cyan">English</span>
+        <h2>Like a hotel desk. For AI that saves time.</h2>
+        <p>The concierge can start light: tips and tricks, where to find free tools. Then a couple of calls or meetings to understand the real necessity — not the hype, the work on your plate.</p>
+        <p>After that, everything comes back ready. Like magic. Same job as a concierge on a trip or at a hotel: you ask, it happens.</p>
+      </article>
+      <article lang="pt-BR">
+        <span class="tag cyan">Português</span>
+        <h2>Como a recepção de um hotel. Para IA que devolve tempo.</h2>
+        <p>O concierge pode começar leve: dicas e truques, onde achar ferramentas grátis. Depois, um par de ligações ou reuniões para entender a necessidade de verdade — não o hype, o trabalho que está na sua mesa.</p>
+        <p>Aí entrega-se tudo pronto. Como mágica. O mesmo ofício de um concierge em viagem ou no hotel: você pede, acontece.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="desks-wrap">
+    <div class="studio-head">
+      <span>Write to the desk that fits</span>
+      <span>Escolha o balcão</span>
+    </div>
+    <div class="desks">
+      <div class="desk">
+        <a href="mailto:frontdesk@criativo.work">frontdesk@criativo.work</a>
+        <p class="note">First hello / primeira conversa</p>
+      </div>
+      <div class="desk">
+        <a href="mailto:reservations@criativo.work">reservations@criativo.work</a>
+        <p class="note">Book the calls / agendar as reuniões</p>
+      </div>
+      <div class="desk">
+        <a href="mailto:concierge@criativo.work">concierge@criativo.work</a>
+        <p class="note">Make it happen / faça acontecer</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="path" class="path">
+    <h2>The path</h2>
+    <dl class="steps">
+      <dt>Then</dt>
+      <dd>DJing. Rooms, records, reading a floor.</dd>
+      <dt>Now</dt>
+      <dd>A creative hub: AI concierge for people who want time back, and a studio for Drum &amp; Bass.</dd>
+      <dt>Why</dt>
+      <dd>Use every creative muscle — artistic and programmatic — to earn money and still enjoy the work.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <span>crIAtivo · criativo.work</span>
+    <span>
+      <a href="mailto:frontdesk@criativo.work">frontdesk</a>
+      ·
+      <a href="mailto:reservations@criativo.work">reservations</a>
+      ·
+      <a href="mailto:concierge@criativo.work">concierge</a>
+    </span>
+  </footer>
+</body>
+</html>
